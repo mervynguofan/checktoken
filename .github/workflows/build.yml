@@ -13,6 +13,8 @@ concurrency:
 jobs:
   macos:
     name: macOS 通用包与 DMG
+    # GitHub 免费套餐不为私有仓库提供 macOS runner，公开仓库或付费套餐下才会真正执行
+    if: github.event.repository.private == false
     runs-on: macos-14
     steps:
       - uses: actions/checkout@v4
@@ -50,6 +52,8 @@ jobs:
 
   ios:
     name: iOS App 与小组件
+    # 同上：私有仓库 + 免费套餐拿不到 macOS runner
+    if: github.event.repository.private == false
     runs-on: macos-14
     steps:
       - uses: actions/checkout@v4
@@ -93,7 +97,10 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - uses: android-actions/setup-android@v3
+      - name: 接受 Android SDK 许可
+        run: |
+          echo "${ANDROID_HOME}/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
+          yes | sdkmanager --licenses > /dev/null || true
       - name: 构建 APK 与 AAB
         working-directory: android
         run: |
