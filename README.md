@@ -97,7 +97,8 @@ dotnet publish CheckToken.Windows.csproj -c Release -r win-x64 --self-contained 
 
 ## CI 与发布
 
-- `.github/workflows/build.yml`：push / PR 时并行编译四个平台，产物以 artifact 上传。
+- `.github/workflows/build.yml`：push / PR 时并行编译四个平台，产物以 artifact 上传（macOS DMG、iOS App、Android APK/AAB、Windows 可执行包）。
+- macOS / iOS 作业需要 `macos-latest` runner：公开仓库在免费套餐下即可运行；私有仓库需付费套餐，否则这两个作业会被取消。
 - `.github/workflows/release.yml`：推送 `v*` 标签时，用 GitHub Secrets 中的证书完成 Developer ID 签名与 Apple 公证，产出可分发的 DMG。
 
 仓库命名建议、敏感信息审计结论、所需 Secrets 清单与发布步骤见 [docs/github-ci.md](docs/github-ci.md)。

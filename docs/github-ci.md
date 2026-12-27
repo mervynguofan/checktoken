@@ -38,9 +38,20 @@
 
 ### 流水线里的关键点
 
-- macOS / iOS 依赖 XcodeGen：流水线先 `brew install xcodegen`，再执行 `zsh scripts/generate-project.sh` 生成工程（脚本优先使用 `scripts/tools/xcodegen`，其次 PATH，最后才联网下载）。
+- macOS / iOS 依赖 XcodeGen：流水线先 `brew install xcodegen`，再执行 `FORCE_GENERATE=1 zsh scripts/generate-project.sh` 重新生成工程（脚本优先使用 `scripts/tools/xcodegen`，其次 PATH，最后才联网下载）。
 - macOS 构建 `ARCHS='arm64 x86_64'` 通用包；iOS 与 Android 使用未签名构建，因此流水线不产出可分发的 `.ipa`/已签名 `.aab`，只做编译验证与未签名产物。
-- Android 需要 JDK 21 与 Android SDK；Windows 需要 .NET 10 SDK。
+- Android 需要 JDK 21；SDK 使用 runner 自带版本并接受许可，缺少的 platform 由 Gradle 自动下载。**不要**使用 `android-actions/setup-android@v3`：它会尝试安装已被下线的 `tools` 包，导致作业失败。
+- Windows 需要 .NET 10 SDK。
+- runner 标签使用 `macos-latest`。`macos-14` 在当前 GitHub 上指向已不支持的 arm64 配置，作业会在分配 runner 阶段被取消（注解 `The configuration 'macos-14-arm64-us-default' is not supported`）。
+
+### 仓库可见性对 CI 的影响
+
+`detect-visibility` 任务会实时查询仓库可见性，据此决定是否执行 macOS 与 iOS 作业：
+
+- **公开仓库**：GitHub 免费套餐提供 macOS runner，四个平台全部编译。
+- **私有仓库 + 免费套餐**：GitHub 不为私有仓库分配 macOS runner，这两个作业会被直接取消。此时 macOS / iOS 只能在本机或付费套餐下构建。
+
+若仓库改回私有，Android 与 Windows 作业仍然正常运行。
 
 ## 发布签名需要的 GitHub Secrets
 
