@@ -11,7 +11,7 @@ permissions:
 jobs:
   macos:
     name: 签名并公证 macOS DMG
-    runs-on: macos-14
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
       - name: 安装 XcodeGen

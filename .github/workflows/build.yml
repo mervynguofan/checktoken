@@ -34,7 +34,7 @@ jobs:
     # GitHub 免费套餐不为私有仓库提供 macOS runner，公开仓库或付费套餐下才会真正执行
     needs: detect-visibility
     if: needs.detect-visibility.outputs.is_public == 'true'
-    runs-on: macos-14
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
       - name: 安装 XcodeGen
@@ -74,7 +74,7 @@ jobs:
     # 同上：私有仓库 + 免费套餐拿不到 macOS runner
     needs: detect-visibility
     if: needs.detect-visibility.outputs.is_public == 'true'
-    runs-on: macos-14
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
       - name: 安装 XcodeGen
