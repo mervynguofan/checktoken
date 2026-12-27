@@ -1,0 +1,37 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="4dp"
+    android:background="#171F2E"
+    android:orientation="vertical"
+    android:paddingHorizontal="9dp"
+    android:paddingVertical="6dp">
+    <TextView
+        android:id="@+id/widget_provider"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:text="MiniMax · 主账号"
+        android:textColor="#A9B8CC"
+        android:textSize="9sp" />
+    <TextView
+        android:id="@+id/widget_value"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:fontFamily="sans-serif-medium"
+        android:maxLines="1"
+        android:text="4.2M tokens"
+        android:textColor="#F3F7FC"
+        android:textSize="15sp" />
+    <TextView
+        android:id="@+id/widget_detail"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:text="重置 4小时 20分"
+        android:textColor="#63E5D2"
+        android:textSize="9sp" />
+</LinearLayout>

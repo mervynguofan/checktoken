@@ -1,0 +1,51 @@
+# macOS
+.DS_Store
+.build/
+DerivedData/
+DerivedData*/
+dist/
+*.dmg
+*.zip
+*.xcarchive
+*.app
+*.ipa
+*.pkg
+
+# Xcode
+*.xcuserstate
+xcuserdata/
+*.xccheckout
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+.swiftpm/
+scripts/tools/
+
+# Android
+android/.gradle/
+android/.idea/
+android/local.properties
+android/build/
+android/app/build/
+android/captures/
+android/.kotlin/
+*.iml
+
+# Windows
+windows/**/bin/
+windows/**/obj/
+windows/**/publish/
+*.user
+*.suo
+
+# 设计参考截图：只保留在本机，不作为设计材料提交
+docs/参考设计/
+
+# 私密配置（签名证书、更新源公钥等）
+Config/Local.xcconfig
+*.p12
+*.cer
+*.mobileprovision
+*.provisionprofile

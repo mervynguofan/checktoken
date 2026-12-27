@@ -1,0 +1,9 @@
+APP_BUNDLE_ID = com.guofan.checktoken
+APP_GROUP_ID = group.com.guofan.checktoken
+DEVELOPMENT_TEAM =
+SPARKLE_FEED_URL =
+SPARKLE_PUBLIC_KEY =
+SPARKLE_ENABLE_AUTO_CHECKS = NO
+
+#include? "Local.xcconfig"
+

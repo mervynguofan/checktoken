@@ -1,0 +1,127 @@
+name: build
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  macos:
+    name: macOS 通用包与 DMG
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: 安装 XcodeGen
+        run: brew install xcodegen || true
+      - name: 生成 Xcode 工程
+        run: FORCE_GENERATE=1 zsh scripts/generate-project.sh
+      - name: 核心测试
+        run: swift test
+      - name: 构建通用 App 与小组件
+        run: |
+          xcodebuild \
+            -project CheckToken.xcodeproj \
+            -scheme CheckToken \
+            -configuration Release \
+            -destination 'generic/platform=macOS' \
+            -derivedDataPath DerivedData \
+            ARCHS='arm64 x86_64' \
+            ONLY_ACTIVE_ARCH=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+          architectures="$(xcrun lipo -archs DerivedData/Build/Products/Release/CheckToken.app/Contents/MacOS/CheckToken)"
+          echo "架构：$architectures"
+          [[ "$architectures" == *arm64* && "$architectures" == *x86_64* ]]
+      - name: 打包 DMG
+        run: |
+          SKIP_SIGN=1 zsh scripts/make-dmg.sh
+      - name: 上传 macOS 产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: macOS-CheckToken
+          path: |
+            dist/*.dmg
+            DerivedData/Build/Products/Release/CheckToken.app
+
+  ios:
+    name: iOS App 与小组件
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: 安装 XcodeGen
+        run: brew install xcodegen || true
+      - name: 生成 Xcode 工程
+        run: FORCE_GENERATE=1 zsh scripts/generate-project.sh
+      - name: 构建 iOS App（未签名）
+        run: |
+          xcodebuild \
+            -project CheckToken.xcodeproj \
+            -scheme CheckTokeniOS \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath DerivedData \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+      - name: 构建 iOS 小组件（未签名）
+        run: |
+          xcodebuild \
+            -project CheckToken.xcodeproj \
+            -scheme CheckTokeniOSWidget \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath DerivedData \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+      - name: 上传 iOS 产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: iOS-CheckToken
+          path: |
+            DerivedData/Build/Products/Release-iphoneos/*.app
+
+  android:
+    name: Android APK 与 AAB
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: android-actions/setup-android@v3
+      - name: 构建 APK 与 AAB
+        working-directory: android
+        run: |
+          ./gradlew --no-daemon :app:assembleDebug :app:bundleRelease :app:lintDebug
+      - name: 上传 Android 产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: Android-CheckToken
+          path: |
+            android/app/build/outputs/apk/debug/*.apk
+            android/app/build/outputs/bundle/release/*.aab
+
+  windows:
+    name: Windows 可执行包
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: 构建
+        working-directory: windows/CheckToken.Windows
+        run: |
+          dotnet publish CheckToken.Windows.csproj -c Release -r win-x64 --self-contained false -o publish
+      - name: 打包
+        run: Compress-Archive -Path windows/CheckToken.Windows/publish/* -DestinationPath CheckToken-win-x64.zip
+      - name: 上传 Windows 产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: Windows-CheckToken
+          path: CheckToken-win-x64.zip

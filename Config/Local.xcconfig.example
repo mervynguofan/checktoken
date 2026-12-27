@@ -1,0 +1,7 @@
+APP_BUNDLE_ID = com.yourname.checktoken
+APP_GROUP_ID = group.com.yourname.checktoken
+DEVELOPMENT_TEAM = YOUR_TEAM_ID
+SPARKLE_FEED_URL = https:/$()/yourname.github.io/check-token-updates/appcast.xml
+SPARKLE_PUBLIC_KEY = YOUR_SPARKLE_ED25519_PUBLIC_KEY
+SPARKLE_ENABLE_AUTO_CHECKS = YES
+

@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">CheckToken</string>
+    <string name="widget_description">查看平台额度、用量和重置倒计时</string>
+</resources>

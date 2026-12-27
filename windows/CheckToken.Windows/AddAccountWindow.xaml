@@ -1,0 +1,23 @@
+<Window x:Class="CheckToken.Windows.AddAccountWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="添加平台账号" Height="650" Width="590" MinHeight="520" MinWidth="420" Icon="Assets/checktoken.ico"
+        WindowStartupLocation="CenterOwner" ResizeMode="CanResizeWithGrip"
+        Background="#101827" Foreground="#F3F6FC" FontFamily="Segoe UI">
+    <Grid Margin="28">
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <StackPanel><TextBlock Text="连接平台" FontSize="26" FontWeight="SemiBold"/><TextBlock Text="连接测试通过后，凭证会用 Windows DPAPI 加密保存在本机。" Foreground="#91A0B5" TextWrapping="Wrap" Margin="0,6,0,0"/></StackPanel>
+        <StackPanel Grid.Row="1" Margin="0,22,0,0">
+            <TextBlock Text="平台" Foreground="#91A0B5"/><ComboBox x:Name="ProviderBox" Margin="0,7,0,16" Height="39" SelectionChanged="ProviderBox_SelectionChanged"><ComboBoxItem Content="MiniMax"/><ComboBoxItem Content="小米 MiMo"/><ComboBoxItem Content="DeepSeek"/><ComboBoxItem Content="OpenRouter"/><ComboBoxItem Content="Codex"/><ComboBoxItem Content="OpenAI API"/><ComboBoxItem Content="Grok"/><ComboBoxItem Content="Kimi"/><ComboBoxItem Content="Cursor"/><ComboBoxItem Content="Grok Build"/><ComboBoxItem Content="WorkBuddy"/><ComboBoxItem Content="Muse Code"/><ComboBoxItem Content="Mistral"/><ComboBoxItem Content="Devin"/><ComboBoxItem Content="Antigravity"/><ComboBoxItem Content="GitHub Copilot"/><ComboBoxItem Content="Kiro"/><ComboBoxItem Content="Gemini CLI"/><ComboBoxItem Content="Gemini"/><ComboBoxItem Content="JetBrains AI"/><ComboBoxItem Content="Kilo Code"/><ComboBoxItem Content="Augment Code"/><ComboBoxItem Content="Trae"/><ComboBoxItem Content="Zed"/><ComboBoxItem Content="Perplexity"/><ComboBoxItem Content="Windsurf"/><ComboBoxItem Content="OpenCode Go"/><ComboBoxItem Content="GLM / Z.ai"/><ComboBoxItem Content="豆包 Coding Plan"/><ComboBoxItem Content="Qoder"/><ComboBoxItem Content="OpenCode Zen"/><ComboBoxItem Content="Command Code"/><ComboBoxItem Content="Ollama"/><ComboBoxItem Content="Factory"/><ComboBoxItem Content="Amp"/><ComboBoxItem Content="ZenMux"/><ComboBoxItem Content="AIHubMix"/><ComboBoxItem Content="Cline"/><ComboBoxItem Content="Warp"/><ComboBoxItem Content="百炼 Coding Plan"/><ComboBoxItem Content="Anthropic API"/><ComboBoxItem Content="Claude"/><ComboBoxItem Content="xAI API"/><ComboBoxItem Content="Moonshot"/><ComboBoxItem Content="智谱 BigModel"/><ComboBoxItem Content="StepFun"/><ComboBoxItem Content="Novita AI"/><ComboBoxItem Content="Requesty"/><ComboBoxItem Content="Poe"/><ComboBoxItem Content="Hyperbolic"/><ComboBoxItem Content="DeepInfra"/><ComboBoxItem Content="Synthetic"/><ComboBoxItem Content="Chutes"/><ComboBoxItem Content="Vercel AI Gateway"/><ComboBoxItem Content="Fireworks"/><ComboBoxItem Content="New API"/><ComboBoxItem Content="One API"/><ComboBoxItem Content="Sub2API"/></ComboBox>
+            <TextBlock Text="凭证类型" Foreground="#91A0B5"/><ComboBox x:Name="KindBox" Margin="0,7,0,16" Height="39" SelectionChanged="KindBox_SelectionChanged"><ComboBoxItem Content="普通 API Key"/><ComboBoxItem Content="Token Plan Key"/></ComboBox>
+            <TextBlock x:Name="RegionLabel" Text="MiniMax 区域" Foreground="#91A0B5"/><ComboBox x:Name="RegionBox" Margin="0,7,0,16" Height="39"><ComboBoxItem Content="国际区"/><ComboBoxItem Content="中国区"/></ComboBox>
+            <TextBlock Text="账号别名" Foreground="#91A0B5"/><TextBox x:Name="AliasBox" Margin="0,7,0,16" Height="40" Padding="11,8" VerticalContentAlignment="Center"/>
+            <TextBlock Text="API Key" Foreground="#91A0B5"/><PasswordBox x:Name="KeyBox" Margin="0,7,0,8" Height="40" Padding="11,8" VerticalContentAlignment="Center"/>
+            <TextBlock x:Name="HelpText" Text="不会写入日志或界面快照。保存前会直接调用所选平台接口验证。" Foreground="#8191A7" TextWrapping="Wrap" FontSize="11" Margin="0,0,0,4"/>
+        </StackPanel>
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="取消" Padding="18,10" Margin="0,0,10,0" Click="Cancel_Click"/>
+            <Button Content="测试并添加" Padding="18,10" Background="#61E4D0" Foreground="#07131D" FontWeight="SemiBold" Click="Save_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
