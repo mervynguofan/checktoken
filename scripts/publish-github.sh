@@ -26,10 +26,24 @@ api() {
          "$@"
 }
 
-login="$(api https://api.github.com/user | python3 -c 'import json,sys; print(json.load(sys.stdin)["login"])')"
+user_json="$(api https://api.github.com/user)"
+login="$(print -r -- "$user_json" | python3 -c 'import json,sys
+try:
+    print(json.load(sys.stdin)["login"])
+except Exception:
+    sys.exit(1)' 2>/dev/null || true)"
+if [[ -z "$login" ]]; then
+    print -u2 "GitHub 鉴权失败，请检查 Token 是否有效、是否勾选了 repo 权限。"
+    print -r -- "$user_json" | head -3 >&2
+    exit 1
+fi
 print "当前 GitHub 账号：$login"
 
-existing="$(api "https://api.github.com/repos/$login/$repo_name" | python3 -c 'import json,sys; print(json.load(sys.stdin).get("full_name",""))' 2>/dev/null || true)"
+existing="$(api "https://api.github.com/repos/$login/$repo_name" | python3 -c 'import json,sys
+try:
+    print(json.load(sys.stdin).get("full_name",""))
+except Exception:
+    print("")' 2>/dev/null || true)"
 
 if [[ -z "$existing" ]]; then
     print "创建仓库 $login/$repo_name（$visibility）…"
