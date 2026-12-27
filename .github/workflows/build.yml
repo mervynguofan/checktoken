@@ -11,10 +11,29 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  detect-visibility:
+    name: 检测仓库可见性
+    runs-on: ubuntu-latest
+    outputs:
+      is_public: ${{ steps.check.outputs.is_public }}
+    steps:
+      - id: check
+        name: 查询当前可见性
+        run: |
+          visibility="$(curl -sS "https://api.github.com/repos/${{ github.repository }}" \
+            | python3 -c 'import json,sys; print(json.load(sys.stdin).get("visibility",""))')"
+          echo "当前可见性：$visibility"
+          if [ "$visibility" = "public" ]; then
+            echo "is_public=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "is_public=false" >> "$GITHUB_OUTPUT"
+          fi
+
   macos:
     name: macOS 通用包与 DMG
     # GitHub 免费套餐不为私有仓库提供 macOS runner，公开仓库或付费套餐下才会真正执行
-    if: github.event.repository.private == false
+    needs: detect-visibility
+    if: needs.detect-visibility.outputs.is_public == 'true'
     runs-on: macos-14
     steps:
       - uses: actions/checkout@v4
@@ -53,7 +72,8 @@ jobs:
   ios:
     name: iOS App 与小组件
     # 同上：私有仓库 + 免费套餐拿不到 macOS runner
-    if: github.event.repository.private == false
+    needs: detect-visibility
+    if: needs.detect-visibility.outputs.is_public == 'true'
     runs-on: macos-14
     steps:
       - uses: actions/checkout@v4
